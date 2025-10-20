@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Projeto Equipe Alpha</title>
+  <style>
+   
+    :root{
+      --verde:#2b9348;
+      --accent:#f4a261;
+      --bg:#f7fff7;
+      --card:#ffffff;
+      --muted:#6b7280;
+      font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--bg);color:#0f172a}
+    header{background:linear-gradient(90deg,var(--verde),#66bb6a);color:white;padding:18px}
+    .container{max-width:1000px;margin:18px auto;padding:0 16px}
+    nav{display:flex;gap:12px;align-items:center}
+    nav a{color:white;text-decoration:none;font-weight:600}
+    .hero{display:flex;gap:20px;align-items:center;padding:22px 0}
+    .hero img{width:120px;height:120px;border-radius:12px;object-fit:cover}
+    h1{margin:0;font-size:28px}
+    p.lead{margin:8px 0;color:#e6f6ea}
+
+    /* cartões */
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:18px}
+    .card{background:var(--card);padding:14px;border-radius:12px;box-shadow:0 6px 18px rgba(6,10,14,0.06)}
+    .card h3{margin:0 0 8px 0}
+    .small{font-size:14px;color:var(--muted)}
+
+    /* reciclável drag/drop */
+    .game{display:flex;gap:12px;align-items:flex-start}
+    .items{display:flex;flex-direction:column;gap:8px;margin-right:12px}
+    .item{padding:10px;border-radius:8px;background:#eefaf1;border:2px dashed transparent;cursor:grab}
+    .bins{display:flex;gap:8px}
+    .bin{padding:12px;border-radius:8px;min-width:120px;text-align:center;background:#f1f5f9}
+    .bin.dragover{outline:3px dashed #94d3a2}
+
+    footer{margin-top:28px;padding:18px 0;text-align:center;color:var(--muted)}
+
+    /* responsividade */
+    @media (max-width:600px){
+      .hero{flex-direction:column;align-items:flex-start}
+      .hero img{width:100px;height:100px}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <nav>
+        <a href="#">Início</a>
+        <a href="#sustent">Sustentabilidade</a>
+        <a href="#atividades">Atividades</a>
+        <a href="#prof">Professores</a>
+        <a href="#contato">Contato</a>
+      </nav>
+      <div class="hero">
+        <div>
+          <h1>Planeta em Ação</h1>
+          <p class="lead">Atividades simples, ideias e jogos sobre sustentabilidade para todas as idades.</p>
+        </div>
+        <img src="https://images.unsplash.com/photo-1501004318641-b39e6451bec6?auto=format&q=60&fit=crop&w=300" alt="Mascote verde"/>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Sustentabilidade -->
+    <section id="sustent" class="card">
+      <h2>Pequenos Guardiões da Natureza</h2>
+      <p class="small">Desafios fáceis para envolver alunos de todas as idades: plantar sementes, economizar água e separar o lixo.</p>
+      <div class="grid">
+        <div class="card">
+          <h3>Desafio da Semana</h3>
+          <p class="small">"Não usar copos descartáveis" — incentive a turma a registrar em fotos ou desenhos.</p>
+        </div>
+        <div class="card">
+          <h3>Mapa de Ações</h3>
+          <p class="small">Cada turma pode enviar uma ação feita na escola. Depois podemos mostrar num mapa (futuro).</p>
+        </div>
+        <div class="card">
+          <h3>Frase Verde</h3>
+          <p class="small" id="frase">Cuidar do planeta é cuidar da gente.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Atividades e jogo simples -->
+    <section id="atividades" style="margin-top:16px">
+      <div class="card">
+        <h2>Atividades</h2>
+        <p class="small">Links e materiais prontos para imprimir e usar em sala.</p>
+        <ul>
+          <li>Ficha: <a href="#">Plantar e Observar (PDF)</a></li>
+          <li>Cartaz: <a href="#">Como separar o lixo</a></li>
+          <li>Vídeo sugerido (YouTube): <a href="#">Experimentos simples</a></li>
+        </ul>
+
+        <h3 style="margin-top:12px">Jogo da Reciclagem (arraste o item para a lixeira certa)</h3>
+        <div class="game">
+          <div class="items card" id="items">
+            <div class="item" draggable="true" data-type="papel">Folha amassada</div>
+            <div class="item" draggable="true" data-type="plastico">Garrafa de plástico</div>
+            <div class="item" draggable="true" data-type="vidro">Frasco de vidro</div>
+            <div class="item" draggable="true" data-type="metal">Lata</div>
+          </div>
+          <div class="bins">
+            <div class="bin" data-accept="papel">Papel</div>
+            <div class="bin" data-accept="plastico">Plástico</div>
+            <div class="bin" data-accept="vidro">Vidro</div>
+            <div class="bin" data-accept="metal">Metal</div>
+          </div>
+        </div>
+        <p class="small" id="result" style="margin-top:8px"></p>
+      </div>
+    </section>
+
+    <!-- Recursos para professores -->
+    <section id="prof" style="margin-top:16px">
+      <div class="card">
+        <h2>Recursos para Professores (simples)</h2>
+        <ul>
+          <li><a href="#">Modelo de plano de aula - 1 página (download)</a></li>
+          <li><a href="#">Cartazes para imprimir</a></li>
+          <li><a href="#">Banco de atividades em PDF</a></li>
+        </ul>
+        <p class="small">Dica: use o formulário abaixo para os alunos enviarem fotos dos trabalhos.</p>
+      </div>
+    </section>
+
+    <!-- Contato simples -->
+    <section id="contato" style="margin-top:16px">
+      <div class="card">
+        <h2>Contato / Envie uma foto</h2>
+        <p class="small">Você pode usar o e-mail da escola ou configurar um formulário do Google Forms.</p>
+        <p class="small">Email: <a href="mailto:escolaecolabequipealpha@exemplo.com">escolaecolabequipealpha@exemplo.com</a></p>
+      </div>
+    </section>
+
+    <footer>
+      <p class="small">Feito para iniciantes — copie e cole este arquivo em <code>index.html</code> e abra no navegador.</p>
+    </footer>
+  </main>
+
+  <script>
+    // Frase verde alternando (simples)
+    const frases = [
+      'Cuidar do planeta é cuidar da gente.',
+      'Uma garrafa a menos no lixo já ajuda o mar.',
+      'Plantar uma semente é plantar esperança.'
+    ];
+    let idx = 0;
+    setInterval(()=>{
+      idx = (idx+1)%frases.length;
+      document.getElementById('frase').innerText = frases[idx];
+    },5000);
+
+    // Lógica simples do drag & drop
+    const items = document.querySelectorAll('.item');
+    const bins = document.querySelectorAll('.bin');
+    let correct = 0;
+
+    items.forEach(item=>{
+      item.addEventListener('dragstart', e=>{
+        e.dataTransfer.setData('text/plain', item.dataset.type);
+        e.dataTransfer.setData('text/id', item.textContent);
+      });
+    });
+
+    bins.forEach(bin=>{
+      bin.addEventListener('dragover', e=>{ e.preventDefault(); bin.classList.add('dragover') });
+      bin.addEventListener('dragleave', e=>{ bin.classList.remove('dragover') });
+      bin.addEventListener('drop', e=>{
+        e.preventDefault(); bin.classList.remove('dragover');
+        const type = e.dataTransfer.getData('text/plain');
+        const id = e.dataTransfer.getData('text/id');
+        const accept = bin.dataset.accept;
+        const result = document.getElementById('result');
+        if(type === accept){
+          // remover item da lista
+          const list = document.getElementById('items');
+          const child = Array.from(list.children).find(c => c.textContent === id);
+          if(child) child.remove();
+          correct++;
+          result.textContent = 'Correto! Itens por reciclar: ' + (document.getElementById('items').children.length);
+        } else {
+          result.textContent = 'Ops — tente outra lixeira.';
+        }
+      });
+    });
+  </script>
+</body>
+</html>
